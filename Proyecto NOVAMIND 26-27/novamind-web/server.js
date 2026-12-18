@@ -9,7 +9,7 @@ const rutasListas = require("./listas");
 
 const app = express();
 const PORT = process.env.PORT || 3001;
-const HOST = process.env.HOST || "127.0.0.1"; // solo esta computadora
+const HOST = process.env.HOST || (process.env.PORT ? "0.0.0.0" : "127.0.0.1"); // 0.0.0.0 en la nube (Render), local en esta PC
 
 app.use(express.json({ limit: "10kb" }));
 app.use(express.static(path.join(__dirname, "public")));
