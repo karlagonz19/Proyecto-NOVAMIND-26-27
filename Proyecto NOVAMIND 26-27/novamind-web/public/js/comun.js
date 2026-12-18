@@ -14,8 +14,12 @@ function buscarProducto(id) {
 }
 
 // ---------- Hablar con el servidor ----------
+const sinBackend = location.protocol === "file:" ||
+  location.hostname.endsWith("github.io") ||
+  ["5500", "5501"].includes(location.port);
+
 async function api(ruta, datos) {
-  if (location.protocol === "file:") {
+  if (sinBackend) {
     throw new Error("Enciende el servidor y abre http://localhost:3001 para usar esta función.");
   }
   const opciones = datos
@@ -33,8 +37,9 @@ async function api(ruta, datos) {
   return resultado;
 }
 
-// Trae los productos desde la base de datos. Si falla, quedan los de datos.js
+// Trae los productos desde la base de datos. Si no hay servidor, quedan los de datos.js
 const productosListos = (async () => {
+  if (sinBackend) return;
   try {
     const lista = await api("/api/productos");
     if (lista.length) {
@@ -117,6 +122,7 @@ document.addEventListener("click", evento => {
 
 // Cambia el botón "Entrar" según quién inició sesión
 async function revisarSesion() {
+  if (sinBackend) return;
   try {
     const { usuario } = await api("/api/yo");
     if (!usuario) return;

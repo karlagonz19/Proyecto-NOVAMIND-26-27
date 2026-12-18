@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NovaMind Shop: laptops, tablets, audífonos, accesorios y kits de estudio para estudiantes en República Dominicana.">
   <title>Inicio | NovaMind Shop</title>
   <link rel="icon" href="assets/img/logo.png">
   <link rel="stylesheet" href="css/estilos.css">
@@ -44,7 +45,7 @@
             <li><strong>RD$</strong><span>precios locales</span></li>
           </ul>
         </div>
-        <img src="assets/img/hero.webp" alt="Laptop, tablet y audífonos sobre una base iluminada">
+        <img src="assets/img/hero.webp" fetchpriority="high" alt="Laptop, tablet y audífonos sobre una base iluminada">
       </div>
     </section>
 
@@ -92,7 +93,7 @@
           <p class="texto">Combina equipo, audífonos y accesorios en un kit hecho a tu medida.</p>
           <a class="boton blanco" href="combos.html">Explorar kits &#8594;</a>
         </div>
-        <div class="banner-foto"><img src="assets/img/desk.webp" alt="Escritorio con laptop, tablet y audífonos"></div>
+        <div class="banner-foto"><img src="assets/img/desk.webp" loading="lazy" alt="Escritorio con laptop, tablet y audífonos"></div>
       </div>
     </section>
 
@@ -131,8 +132,8 @@
 
   <div class="mensaje" id="mensaje" role="status" hidden></div>
 
-  <script src="js/datos.js"></script>
-  <script src="js/comun.js"></script>
-  <script src="js/inicio.js"></script>
+  <script src="js/datos.js" defer></script>
+  <script src="js/comun.js" defer></script>
+  <script src="js/inicio.js" defer></script>
 </body>
 </html>
