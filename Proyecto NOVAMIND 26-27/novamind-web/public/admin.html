@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resumen de ventas | Panel NovaMind</title>
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+  <header class="barra">
+    <a class="marca" href="index.html"><img src="assets/img/logo.png" alt=""><span><strong>Nova<span>Mind</span></strong><small>Panel administrativo</small></span></a>
+    <div class="sesion"><span id="quien"></span><a class="enlace" href="index.html">Ver tienda</a><button class="boton azul" type="button" id="salir">Cerrar sesión</button></div>
+  </header>
+
+  <nav class="lateral" aria-label="Panel">
+    <ul>
+      <li><a href="admin.html" class="activo" aria-current="page">Resumen</a></li>
+      <li><a href="admin-ventas.html">Ventas</a></li>
+      <li><a href="admin-pedidos.html">Pedidos</a></li>
+      <li><a href="admin-clientes.html">Clientes</a></li>
+      <li><a href="admin-productos.html">Productos</a></li>
+      <li><a href="admin-usuarios.html">Usuarios</a></li>
+      <li><a href="admin-suscriptores.html">Suscriptores</a></li>
+    </ul>
+  </nav>
+
+  <main class="contenido">
+    <header><h1>Resumen de ventas</h1><p>Indicadores de la tienda según el período y la categoría que elijas.</p></header>
+    <p class="estado" id="estado" role="status"></p>
+    <div id="panel" hidden>
+      <form class="controles" id="filtros">
+        <label>Desde<input type="date" name="desde" min="2000-01-01"></label>
+        <label>Hasta<input type="date" name="hasta" min="2000-01-01"></label>
+        <label>Categoría<select name="categoria"><option value="0">Todas</option></select></label>
+        <button class="boton azul" type="button" id="restablecer">Últimos 30 días</button>
+      </form>
+      <section class="indicadores" id="indicadores" aria-label="Indicadores de venta"></section>
+
+      <section class="tarjeta">
+        <h2 id="titulo-grafico">Ventas por día (RD$)</h2>
+        <p class="nota">Pasa el mouse sobre una columna para ver el valor.</p>
+        <div class="grafico" id="grafico"></div>
+        <details><summary>Ver los datos del gráfico en una tabla</summary>
+          <div class="tabla-caja"><table id="tabla-grafico"><thead><tr><th scope="col">Fecha</th><th scope="col" class="numero">Ventas</th></tr></thead><tbody></tbody></table></div>
+        </details>
+      </section>
+
+      <div class="dos">
+        <section class="tarjeta">
+          <h2>Productos más vendidos</h2>
+          <div class="tabla-caja"><table id="mas-vendidos"><caption>Los 5 con más unidades en el período</caption><thead><tr><th scope="col">Producto</th><th scope="col" class="numero">Unidades</th><th scope="col" class="numero">Total</th></tr></thead><tbody></tbody></table></div>
+        </section>
+        <section class="tarjeta">
+          <h2>Ventas por categoría (RD$)</h2>
+          <p class="nota">Total facturado en el período</p>
+          <ul class="barras" id="por-categoria"></ul>
+        </section>
+      </div>
+      <div class="dos">
+        <section class="tarjeta">
+          <h2>Últimas ventas</h2>
+          <div class="tabla-caja"><table id="ultimas"><caption>Las 5 más recientes del período</caption><thead><tr><th scope="col">Factura</th><th scope="col">Fecha</th><th scope="col">Cliente</th><th scope="col" class="numero">Total</th></tr></thead><tbody></tbody></table></div>
+        </section>
+        <section class="tarjeta">
+          <h2>Pedidos por estado</h2>
+          <div class="tabla-caja"><table id="estados"><caption>Todas las categorías, incluye cancelados</caption><thead><tr><th scope="col">Estado</th><th scope="col" class="numero">Pedidos</th></tr></thead><tbody></tbody></table></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/admin-comun.js"></script>
+  <script src="js/admin-resumen.js"></script>
+</body>
+</html>

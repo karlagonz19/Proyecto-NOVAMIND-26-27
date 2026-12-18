@@ -1,0 +1,18 @@
+{
+  "name": "novamind-shop",
+  "version": "2.0.0",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "crear-admin": "node crear-admin.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "msnodesqlv8": "^6.0.0",
+    "mssql": "^12.0.0"
+  }
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Usuarios | Panel NovaMind</title>
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin" data-lista="usuarios">
+  <header class="barra">
+    <a class="marca" href="index.html"><img src="assets/img/logo.png" alt=""><span><strong>Nova<span>Mind</span></strong><small>Panel administrativo</small></span></a>
+    <div class="sesion"><span id="quien"></span><a class="enlace" href="index.html">Ver tienda</a><button class="boton azul" type="button" id="salir">Cerrar sesión</button></div>
+  </header>
+
+  <nav class="lateral" aria-label="Panel">
+    <ul>
+      <li><a href="admin.html">Resumen</a></li>
+      <li><a href="admin-ventas.html">Ventas</a></li>
+      <li><a href="admin-pedidos.html">Pedidos</a></li>
+      <li><a href="admin-clientes.html">Clientes</a></li>
+      <li><a href="admin-productos.html">Productos</a></li>
+      <li><a href="admin-usuarios.html" class="activo" aria-current="page">Usuarios</a></li>
+      <li><a href="admin-suscriptores.html">Suscriptores</a></li>
+    </ul>
+  </nav>
+
+  <main class="contenido">
+    <header><h1>Usuarios</h1><p>Cuentas creadas en la página web.</p></header>
+    <p class="estado" id="estado" role="status"></p>
+    <div id="panel" hidden>
+      <form class="controles" id="controles">
+        <label>Buscar<input type="search" name="buscar" placeholder="Nombre, correo o carrera" maxlength="60"></label>
+        <label>Rol<select name="filtro"><option value="">Todos</option></select></label>
+        <label>Filas por página<select name="porPagina"><option>5</option><option selected>10</option><option>20</option></select></label>
+      </form>
+      <section class="tarjeta">
+        <h2>Lista de usuarios</h2>
+        <div class="tabla-caja"><table id="tabla"><caption>Cuentas creadas en la página web.</caption><thead></thead><tbody></tbody></table></div>
+        <nav class="paginacion" aria-label="Paginación"><span id="conteo"></span><div class="paginas" id="paginas"></div></nav>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/admin-comun.js"></script>
+  <script src="js/admin-tabla.js"></script>
+</body>
+</html>
